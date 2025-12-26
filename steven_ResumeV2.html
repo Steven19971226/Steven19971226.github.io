@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I-Chin Tseng – Resume</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6; color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh; padding: 20px;
+        }
+        .container {
+            max-width: 1000px; margin: 0 auto; background: white;
+            border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden; animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 70px 70px; text-align: left; position: relative; overflow: hidden;
+            display: flex; align-items: center; gap: 30px;
+        }
+        .header::before {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .header img {
+            width: 250px; height: 250px; object-fit: cover;
+            border-radius: 50%; border: 4px solid white;
+            flex-shrink: 0;
+        }
+        .header-content { position: relative; z-index: 1; }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; font-weight:700; }
+        .header .subtitle { font-size:1.3em; margin-bottom:10px; font-weight:500; }
+        .header .tagline { font-size:1em; opacity:0.9; font-style:italic; }
+
+        /* Main Content */
+        .content { padding:40px; }
+        .section { margin-bottom:40px; animation: slideIn 0.6s ease-out; }
+        @keyframes slideIn { from { opacity:0; transform:translateX(-20px);} to { opacity:1; transform:translateX(0); } }
+        .section-title { font-size:1.8em; color:#667eea; margin-bottom:20px; padding-bottom:10px; border-bottom:3px solid #667eea; display:flex; align-items:center; gap:10px; }
+        .section-title::before { content:'🔹'; font-size:0.8em; }
+
+        .summary, .job, .education-card, .skills-grid, .strengths-list { border-radius:10px; }
+
+        .summary {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding:25px; border-left:5px solid #667eea;
+            font-size:1.05em; line-height:1.8;
+        }
+
+        /* Work Experience */
+        .job { margin-bottom:30px; padding:20px; background:#f8f9fa; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .job:hover { transform:translateY(-5px); box-shadow:0 5px 20px rgba(102,126,234,0.2); }
+        .job-header { margin-bottom:15px; }
+        .job-title { font-size:1.4em; color:#667eea; font-weight:600; margin-bottom:5px; }
+        .company { font-size:1.1em; color:#555; font-weight:500; }
+        .date { color:#888; font-style:italic; font-size:0.95em; }
+        .achievements { list-style:none; padding-left:0; }
+        .achievements li { margin-bottom:15px; padding-left:25px; position:relative; line-height:1.7; }
+        .achievements li::before { content:'▸'; position:absolute; left:0; color:#667eea; font-weight:bold; font-size:1.2em; }
+        .achievements ul { margin-top:10px; padding-left:20px; }
+        .achievements ul li { margin-bottom:8px; font-size:0.95em; }
+        .achievements ul li::before { content:'•'; color:#764ba2; }
+
+        /* Skills Grid */
+        .skills-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:15px; }
+        .skill-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color:white; padding:15px 20px; font-weight:500;
+            display:flex; align-items:center; gap:10px; transition: transform 0.3s ease;
+        }
+        .skill-item:hover { transform:scale(1.05); }
+        .skill-item::before { content:'✓'; font-size:1.2em; font-weight:bold; }
+
+        /* Strengths */
+        .strengths-list { display:grid; gap:15px; }
+        .strength-item { background:#f8f9fa; padding:20px; border-left:4px solid #667eea; transition: background 0.3s ease; }
+        .strength-item:hover { background:#e9ecef; }
+
+        /* Education */
+        .education-card { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color:white; padding:30px; box-shadow:0 10px 30px rgba(102,126,234,0.3);}
+        .education-card h3 { font-size:1.5em; margin-bottom:10px; }
+        .degree { font-size:1.2em; margin-bottom:10px; font-weight:500; }
+        .gpa { font-size:1.1em; margin-bottom:15px; opacity:0.9; }
+        .thesis { font-style:italic; opacity:0.9; line-height:1.6; }
+
+        /* Footer */
+        .footer { background:#2c3e50; color:white; padding:30px 40px; text-align:center; }
+        .footer p { font-size:1.1em; line-height:1.8; }
+
+        @media (max-width:768px){
+            .container { border-radius:0; }
+            .header { flex-direction: column; align-items: center; text-align: center; padding:40px 20px; gap:20px; }
+            .header h1 { font-size:1.8em; }
+            .header .subtitle { font-size:1.1em; }
+            .content { padding:20px; }
+            .section-title { font-size:1.5em; }
+            .skills-grid { grid-template-columns:1fr; }
+            .header img { width:120px; height:120px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <img src="IMG_7655.JPG" alt="I-Chin Tseng Photo">
+            <div class="header-content">
+                <h1>Hi, I’m <strong>I‑Chin Tseng</strong> 👋</h1>
+                <p class="subtitle">Senior R&D | Process Integration Engineer</p>
+                <p class="tagline">3 years of experience in SiC Power MOSFET / SBD development</p>
+            </div>
+        </header>
+
+        <main class="content">
+            <!-- Professional Summary -->
+            <section class="section">
+                <h2 class="section-title">Professional Summary</h2>
+                <div class="summary">
+                    <ul class="achievements">
+                        <li>Successfully led a 1200V / 40 mΩ SiC planar MOSFET from development to AEC‑Q101 automotive‑qualified mass production</li>
+                        <li>Implemented process defect mitigation strategies, improving yield from 70% to 90% and significantly reducing fab low-yield risk</li>
+                        <li>Led Trench MOSFET platform development, achieving a 19% reduction in Rdson·sp</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Work Experience -->
+            <section class="section">
+                <h2 class="section-title">Work Experience</h2>
+                <div class="job">
+                    <div class="job-header">
+                        <h3 class="job-title">Principal Engineer</h3>
+                        <p class="company">Foxconn S Group | Hon Young Semiconductor Corp.</p>
+                        <p class="date">Mar 2023 – Present</p>
+                    </div>
+                    <ul class="achievements">
+                        <li>Led the development of SiC Gen2 Planar MOSFET (1200V / 40 mΩ), completing process development and mass production within one year, achieving the company’s first automotive-qualified SiC (AEC-B Grade) mass production</li>
+                        <li>Analyzed product design and process bottlenecks, proposing systematic improvements that increased overall yield from 70% to 90%, significantly reducing fab low-yield risk</li>
+                        <li>Collaborated closely with Photo and Etch R&D modules to enhance critical process uniformity, resulting in major electrical parameter stability improvements:
+                            <ul>
+                                <li>Vth standard deviation: 50% improvement</li>
+                                <li>Rdson standard deviation: 44% improvement</li>
+                                <li>BVDSS standard deviation: 81.6% improvement</li>
+                            </ul>
+                        </li>
+                        <li>Conducted Electrical Failure Analysis (EFA) and Process Failure Analysis (PFA) to support customers in resolving reliability issues, optimizing processes, and successfully passing AEC-Q101 automotive qualification</li>
+                        <li>Led Trench MOSFET Gen1 platform development, covering TCAD simulation, device design, electrical evaluation, and process optimization. Compared to planar MOSFETs:
+                            <ul>
+                                <li>Cell pitch reduced from 5.4 µm to 2.6 µm</li>
+                                <li>Higher current density achieved</li>
+                                <li>Rdson·sp reduced by 19%</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Technical Skills -->
+            <section class="section">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">SiC Power MOSFET / SBD process flow design and development</div>
+                    <div class="skill-item">SILVACO TCAD device simulation</div>
+                    <div class="skill-item">Keysight B1505A Power Device Analyzer</div>
+                    <div class="skill-item">Electrical ↔ process correlation analysis</div>
+                    <div class="skill-item">Failure Analysis (EFA / PFA)</div>
+                    <div class="skill-item">Excel VBA (currently learning)</div>
+                </div>
+            </section>
+
+            <!-- Personal Strengths -->
+            <section class="section">
+                <h2 class="section-title">Personal Strengths</h2>
+                <div class="strengths-list">
+                    <div class="strength-item">Strong at analyzing complex problems, quickly identifying root causes, and proposing effective solutions</div>
+                    <div class="strength-item">Collaborative and results-oriented, with experience working in cross-functional teams to resolve critical technical issues</div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="education-card">
+                    <h3>National Taiwan University of Science and Technology (NTUST)</h3>
+                    <p class="degree">M.S. in Electronic Engineering</p>
+                    <p class="gpa">GPA: 4.21 / 4.3</p>
+                    <p class="thesis">Thesis: Ultra-nano diamond composite two-dimensional MoS₂ for high-response photodetector</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>📩 Thank you for taking the time to review my projects and experience. If you are interested in my background or expertise, please feel free to contact me. I would be happy to connect and discuss further.</p>
+        </footer>
+    </div>
+</body>
+</html>
